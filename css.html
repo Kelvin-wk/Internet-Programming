@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML & CSS - Kevin Web Pages</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        header { background: rgba(0,0,0,0.8); color: white; padding: 2rem; text-align: center; position: relative; }
+        main { max-width: 900px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        h1 { color: #f5576c; margin-bottom: 1rem; }
+        h2 { color: #f093fb; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #f5576c; padding-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; text-align: justify; }
+        ul { margin-left: 2rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.5rem; }
+        .key-point { background: #fff5f7; padding: 1rem; margin: 1rem 0; border-left: 4px solid #f5576c; border-radius: 4px; }
+        code { background: #f5f5f5; padding: 0.2rem 0.5rem; border-radius: 3px; font-family: 'Courier New', monospace; }
+        .code-block { background: #f5f5f5; padding: 1rem; margin: 1rem 0; border-radius: 4px; overflow-x: auto; border: 1px solid #ddd; }
+        footer { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 2rem; 
+            color: white; 
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .home-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .home-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        a { color: #f5576c; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HTML & CSS</h1>
+        <p>Combining Structure and Style for Beautiful Web Pages</p>
+        <a href="index.html" class="home-btn">🏠 Home</a>
+    </header>
+    <main>
+        <h2>The Relationship Between HTML and CSS</h2>
+        <p>HTML provides the structure and content of a web page, while CSS (Cascading Style Sheets) controls the visual presentation and layout. Together, they form the foundation of web design. HTML is semantic markup, while CSS is presentation.</p>
+
+        <div class="key-point">
+            <strong>Key Concept:</strong> Separation of concerns - keep HTML for structure and CSS for styling. This makes code maintainable and allows design changes without modifying content.
+        </div>
+
+        <h2>Ways to Include CSS</h2>
+
+        <p><strong>1. External CSS (Recommended)</strong></p>
+        <p>Link to an external CSS file in the HTML head:</p>
+        <div class="code-block">
+&lt;link rel="stylesheet" href="styles.css"&gt;
+        </div>
+
+        <p><strong>2. Internal CSS</strong></p>
+        <p>Write CSS in a style tag within the HTML document:</p>
+        <div class="code-block">
+&lt;style&gt;<br>
+&nbsp;&nbsp;body { background-color: lightblue; }<br>
+&nbsp;&nbsp;h1 { color: navy; }<br>
+&lt;/style&gt;
+        </div>
+
+        <p><strong>3. Inline CSS</strong></p>
+        <p>Apply styles directly to HTML elements (use sparingly):</p>
+        <div class="code-block">
+&lt;p style="color: red; font-size: 18px;"&gt;This is red text&lt;/p&gt;
+        </div>
+
+        <h2>CSS Selectors</h2>
+        <ul>
+            <li><strong>Element Selector:</strong> <code>p { color: blue; }</code> - Targets all p elements</li>
+            <li><strong>Class Selector:</strong> <code>.classname { color: green; }</code> - Targets elements with class</li>
+            <li><strong>ID Selector:</strong> <code>#idname { color: red; }</code> - Targets element with specific ID</li>
+            <li><strong>Attribute Selector:</strong> <code>input[type="text"] { border: 1px solid #ccc; }</code></li>
+            <li><strong>Pseudo-class:</strong> <code>a:hover { text-decoration: underline; }</code> - Targets elements in specific state</li>
+            <li><strong>Child Selector:</strong> <code>div > p { margin: 10px; }</code> - Targets direct children</li>
+            <li><strong>Descendant Selector:</strong> <code>div p { padding: 5px; }</code> - Targets all descendants</li>
+        </ul>
+
+        <h2>CSS Properties for Styling</h2>
+        <ul>
+            <li><strong>Text:</strong> <code>color</code>, <code>font-size</code>, <code>font-family</code>, <code>font-weight</code>, <code>text-align</code></li>
+            <li><strong>Box Model:</strong> <code>margin</code>, <code>padding</code>, <code>border</code>, <code>width</code>, <code>height</code></li>
+            <li><strong>Background:</strong> <code>background-color</code>, <code>background-image</code>, <code>background-size</code></li>
+            <li><strong>Layout:</strong> <code>display</code> (flex, grid, block, inline), <code>position</code>, <code>float</code></li>
+            <li><strong>Visual Effects:</strong> <code>opacity</code>, <code>shadow</code>, <code>transform</code>, <code>transition</code></li>
+        </ul>
+
+        <h2>The Box Model</h2>
+        <p>Every HTML element has a box model consisting of (from outside to inside):</p>
+        <ul>
+            <li><strong>Margin:</strong> Space outside the border</li>
+            <li><strong>Border:</strong> Edge of the element</li>
+            <li><strong>Padding:</strong> Space inside the border</li>
+            <li><strong>Content:</strong> The actual element content</li>
+        </ul>
+
+        <div class="code-block">
+.box {<br>
+&nbsp;&nbsp;width: 200px;<br>
+&nbsp;&nbsp;padding: 15px;<br>
+&nbsp;&nbsp;border: 2px solid black;<br>
+&nbsp;&nbsp;margin: 20px;<br>
+&nbsp;&nbsp;box-sizing: border-box; /* Include padding in width */<br>
+}
+        </div>
+
+        <h2>CSS Layout Methods</h2>
+        <p><strong>1. Flexbox</strong> - Single-dimensional layout (row or column)</p>
+        <div class="code-block">
+.container {<br>
+&nbsp;&nbsp;display: flex;<br>
+&nbsp;&nbsp;justify-content: space-around;<br>
+&nbsp;&nbsp;align-items: center;<br>
+&nbsp;&nbsp;gap: 10px;<br>
+}
+        </div>
+
+        <p><strong>2. CSS Grid</strong> - Two-dimensional layout (rows and columns)</p>
+        <div class="code-block">
+.grid {<br>
+&nbsp;&nbsp;display: grid;<br>
+&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>
+&nbsp;&nbsp;gap: 20px;<br>
+}
+        </div>
+
+        <h2>Specificity and Cascade</h2>
+        <p>CSS applies styles based on specificity hierarchy:</p>
+        <ul>
+            <li>Inline styles: 1000 points</li>
+            <li>ID selectors: 100 points</li>
+            <li>Class and attribute selectors: 10 points</li>
+            <li>Element selectors: 1 point</li>
+            <li><code>!important</code> - Overrides everything (use sparingly)</li>
+        </ul>
+
+        <h2>Best Practices</h2>
+        <ul>
+            <li>Use external stylesheets for all CSS</li>
+            <li>Organize CSS in logical sections with comments</li>
+            <li>Use meaningful class names (BEM methodology is popular)</li>
+            <li>Avoid inline styles</li>
+            <li>Minimize use of !important</li>
+            <li>Use CSS variables for consistent styling</li>
+            <li>Test across different browsers</li>
+            <li>Keep specificity as low as possible</li>
+        </ul>
+
+        <div class="key-point">
+            <strong>Modern Approach:</strong> Many developers now use CSS frameworks (Bootstrap, Tailwind) or CSS-in-JS solutions (Styled Components, Emotion) in their projects.
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Kevin Web Pages | <a href="index.html">Back to Home</a></p>
+        <p>Kevin Wachira, BCS-05-0109/2024</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms and Validation - Kevin Web Pages</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        header { background: rgba(0,0,0,0.8); color: white; padding: 2rem; text-align: center; position: relative; }
+        main { max-width: 900px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        h1 { color: #667eea; margin-bottom: 1rem; }
+        h2 { color: #764ba2; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; text-align: justify; }
+        ul { margin-left: 2rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.5rem; }
+        .key-point { background: #f0f4ff; padding: 1rem; margin: 1rem 0; border-left: 4px solid #667eea; border-radius: 4px; }
+        code { background: #f5f5f5; padding: 0.2rem 0.5rem; border-radius: 3px; font-family: 'Courier New', monospace; }
+        .code-block { background: #f5f5f5; padding: 1rem; margin: 1rem 0; border-radius: 4px; overflow-x: auto; border: 1px solid #ddd; }
+        .form-example { background: #f9f9f9; padding: 1rem; margin: 1rem 0; border-radius: 4px; border: 1px solid #ddd; }
+        form { margin: 1rem 0; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        input, textarea, select { padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; }
+        input[type="submit"] { background: #667eea; color: white; cursor: pointer; padding: 0.75rem 1.5rem; border: none; }
+        footer { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 2rem; 
+            color: white; 
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .home-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .home-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        a { color: #667eea; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Forms and Validation</h1>
+        <p>Collecting and Validating User Input</p>
+        <a href="index.html" class="home-btn">🏠 Home</a>
+    </header>
+    <main>
+        <h2>What are HTML Forms?</h2>
+        <p>HTML forms are essential for collecting user data on web pages. Forms allow users to enter information that can be submitted to a server for processing. Proper form design and validation ensures data quality and improves user experience.</p>
+
+        <h2>Basic Form Structure</h2>
+        <div class="code-block">
+&lt;form action="/submit" method="POST"&gt;<br>
+&nbsp;&nbsp;&lt;label for="name"&gt;Name:&lt;/label&gt;<br>
+&nbsp;&nbsp;&lt;input type="text" id="name" name="name" required&gt;<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&lt;label for="email"&gt;Email:&lt;/label&gt;<br>
+&nbsp;&nbsp;&lt;input type="email" id="email" name="email" required&gt;<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&lt;input type="submit" value="Submit"&gt;<br>
+&lt;/form&gt;
+        </div>
+
+        <h2>Form Attributes</h2>
+        <ul>
+            <li><code>action</code> - URL where form data is sent to</li>
+            <li><code>method</code> - HTTP method (GET or POST)</li>
+            <li><code>enctype</code> - How form data is encoded (form-data, multipart/form-data, etc.)</li>
+            <li><code>target</code> - Where response opens (_self, _blank, _parent, _top)</li>
+            <li><code>novalidate</code> - Disables browser validation</li>
+            <li><code>autocomplete</code> - Enables/disables autofill</li>
+        </ul>
+
+        <h2>Form Input Types</h2>
+        <ul>
+            <li><code>type="text"</code> - Text input</li>
+            <li><code>type="password"</code> - Password (masked) input</li>
+            <li><code>type="email"</code> - Email with browser validation</li>
+            <li><code>type="number"</code> - Numeric input</li>
+            <li><code>type="date"</code> - Date picker</li>
+            <li><code>type="time"</code> - Time picker</li>
+            <li><code>type="checkbox"</code> - Multiple selection</li>
+            <li><code>type="radio"</code> - Single selection from group</li>
+            <li><code>type="file"</code> - File upload</li>
+            <li><code>type="submit"</code> - Submit button</li>
+            <li><code>type="reset"</code> - Reset form</li>
+            <li><code>type="range"</code> - Slider</li>
+            <li><code>type="color"</code> - Color picker</li>
+        </ul>
+
+        <h2>Input Example Form</h2>
+        <div class="form-example">
+            <form>
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label>Gender:</label>
+                    <input type="radio" name="gender" value="male"> Male
+                    <input type="radio" name="gender" value="female"> Female
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="subscribe"> Subscribe to newsletter
+                    </label>
+                </div>
+            </form>
+        </div>
+
+        <h2>HTML5 Form Validation</h2>
+        <p>HTML5 provides built-in validation attributes:</p>
+
+        <div class="code-block">
+&lt;input type="email" required&gt; &lt;!-- Required field --&gt;<br>
+&lt;input type="number" min="1" max="100"&gt; &lt;!-- Range validation --&gt;<br>
+&lt;input type="text" minlength="5" maxlength="20"&gt; &lt;!-- Length validation --&gt;<br>
+&lt;input type="text" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"&gt; &lt;!-- Regex pattern --&gt;<br>
+&lt;input type="url"&gt; &lt;!-- URL validation --&gt;
+        </div>
+
+        <h2>Validation Attributes</h2>
+        <ul>
+            <li><code>required</code> - Field must be filled out</li>
+            <li><code>min / max</code> - For numeric values</li>
+            <li><code>minlength / maxlength</code> - For text fields</li>
+            <li><code>pattern</code> - Regular expression validation</li>
+            <li><code>step</code> - Valid increment step</li>
+        </ul>
+
+        <h2>JavaScript Form Validation</h2>
+        <p>For more complex validation, use JavaScript:</p>
+
+        <div class="code-block">
+const form = document.getElementById('myForm');<br>
+<br>
+form.addEventListener('submit', function(event) {<br>
+&nbsp;&nbsp;event.preventDefault();<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;const email = document.getElementById('email').value;<br>
+&nbsp;&nbsp;const password = document.getElementById('password').value;<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;// Validate email<br>
+&nbsp;&nbsp;const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;<br>
+&nbsp;&nbsp;if (!emailRegex.test(email)) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;alert('Invalid email format');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return;<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;// Validate password length<br>
+&nbsp;&nbsp;if (password.length < 8) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;alert('Password must be at least 8 characters');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return;<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;// Form is valid<br>
+&nbsp;&nbsp;form.submit();<br>
+});
+        </div>
+
+        <h2>Form Best Practices</h2>
+        <ul>
+            <li><strong>Use labels:</strong> Associate labels with inputs using for/id</li>
+            <li><strong>Clear errors:</strong> Show specific error messages</li>
+            <li><strong>Placeholder text:</strong> Provide hints about expected input</li>
+            <li><strong>Logical grouping:</strong> Group related fields with fieldset</li>
+            <li><strong>Security:</strong> Always validate on both client and server</li>
+            <li><strong>Accessibility:</strong> Ensure keyboard navigation works</li>
+            <li><strong>Responsive:</strong> Make forms mobile-friendly</li>
+            <li><strong>User feedback:</strong> Provide clear confirmation messages</li>
+        </ul>
+
+        <h2>Complex Form with Fieldset</h2>
+        <div class="code-block">
+&lt;form&gt;<br>
+&nbsp;&nbsp;&lt;fieldset&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;legend&gt;Personal Information&lt;/legend&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;label for="fname"&gt;First Name:&lt;/label&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;input type="text" id="fname" name="fname" required&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;label for="lname"&gt;Last Name:&lt;/label&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;input type="text" id="lname" name="lname" required&gt;<br>
+&nbsp;&nbsp;&lt;/fieldset&gt;<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&lt;fieldset&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;legend&gt;Contact Information&lt;/legend&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;label for="email"&gt;Email:&lt;/label&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;input type="email" id="email" name="email" required&gt;<br>
+&nbsp;&nbsp;&lt;/fieldset&gt;<br>
+&lt;/form&gt;
+        </div>
+
+        <div class="key-point">
+            <strong>Security Warning:</strong> Never trust client-side validation alone. Always validate and sanitize data on the server side to prevent malicious input.
+        </div>
+
+        <h2>Form Submission Methods</h2>
+        <p><strong>GET Method:</strong> Sends form data as URL parameters (not secure for sensitive data)</p>
+        <div class="code-block">
+&lt;form action="/search" method="GET"&gt;<br>
+&nbsp;&nbsp;&lt;input type="text" name="q" placeholder="Search..."&gt;<br>
+&nbsp;&nbsp;&lt;input type="submit" value="Search"&gt;<br>
+&lt;/form&gt;
+        </div>
+
+        <p><strong>POST Method:</strong> Sends form data in request body (more secure and suitable for large data)</p>
+        <div class="code-block">
+&lt;form action="/register" method="POST"&gt;<br>
+&nbsp;&nbsp;&lt;input type="email" name="email" required&gt;<br>
+&nbsp;&nbsp;&lt;input type="password" name="password" required&gt;<br>
+&nbsp;&nbsp;&lt;input type="submit" value="Register"&gt;<br>
+&lt;/form&gt;
+        </div>
+
+        <h2>Textarea and Select</h2>
+        <div class="code-block">
+&lt;!-- Multi-line text --&gt;<br>
+&lt;textarea name="message" rows="4" cols="50"&gt;&lt;/textarea&gt;<br>
+<br>
+&lt;!-- Dropdown selection --&gt;<br>
+&lt;select name="country"&gt;<br>
+&nbsp;&nbsp;&lt;option value=""&gt;Select a country&lt;/option&gt;<br>
+&nbsp;&nbsp;&lt;option value="us"&gt;United States&lt;/option&gt;<br>
+&nbsp;&nbsp;&lt;option value="uk"&gt;United Kingdom&lt;/option&gt;<br>
+&nbsp;&nbsp;&lt;option value="ca"&gt;Canada&lt;/option&gt;<br>
+&lt;/select&gt;
+        </div>
+
+        <h2>Common Validation Rules</h2>
+        <ul>
+            <li><strong>Email:</strong> Must contain @ and domain</li>
+            <li><strong>Password:</strong> Minimum length, mix of uppercase/lowercase, numbers, symbols</li>
+            <li><strong>Phone:</strong> Valid format (XXX-XXX-XXXX)</li>
+            <li><strong>Credit Card:</strong> Luhn algorithm validation</li>
+            <li><strong>Date:</strong> Valid date format and not in past</li>
+            <li><strong>Zip Code:</strong> Country-specific format</li>
+        </ul>
+    </main>
+    <footer>
+        <p>&copy; 2026 Kevin Web Pages | <a href="index.html">Back to Home</a></p>
+        <p>Kevin Wachira, BCS-05-0109/2024</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Hosting - Kevin Web Pages</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%); }
+        header { background: rgba(0,0,0,0.8); color: white; padding: 2rem; text-align: center; position: relative; }
+        nav { text-align: center; margin-top: 2rem; }
+        .back-btn { display: inline-block; padding: 0.7rem 1.5rem; background: #ff9a56; color: white; border-radius: 4px; text-decoration: none; margin-bottom: 1rem; }
+        .back-btn:hover { background: #ff6a88; }
+        .author { font-size: 1.2em; color: #ff9a56; margin-bottom: 1rem; font-weight: bold; }
+        main { max-width: 900px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        h1 { color: #ff9a56; margin-bottom: 1rem; }
+        h2 { color: #ff6a88; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #ff9a56; padding-bottom: 0.5rem; }
+        h3 { color: #ff9a56; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; text-align: justify; }
+        ul { margin-left: 2rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.5rem; }
+        .key-point { background: #ffe5cc; padding: 1rem; margin: 1rem 0; border-left: 4px solid #ff9a56; border-radius: 4px; }
+        code { background: #f5f5f5; padding: 0.2rem 0.5rem; border-radius: 3px; font-family: 'Courier New', monospace; }
+        .code-block { background: #f5f5f5; padding: 1rem; margin: 1rem 0; border-radius: 4px; overflow-x: auto; border: 1px solid #ddd; }
+        .hosting-type { padding: 1rem; margin: 1rem 0; background: #fff5f0; border-radius: 4px; border-left: 4px solid #ff9a56; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        .comparison-table th, .comparison-table td { padding: 1rem; text-align: left; border: 1px solid #ddd; }
+        .comparison-table th { background: #ff9a56; color: white; }
+        .comparison-table tr:nth-child(even) { background: #f9f9f9; }
+        footer { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 2rem; 
+            color: white; 
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .home-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .home-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        a { color: #ff9a56; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="author">Kevin Wachira</div>
+        <h1>Web Hosting</h1>
+        <p>Understanding Web Hosting Types and Services</p>
+        <a href="index.html" class="home-btn">🏠 Home</a>
+    </header>
+    <nav>
+        <a href="index.html" class="back-btn">Back to Home</a>
+    </nav>
+    <main>
+        <h2>What is Web Hosting?</h2>
+        <p>Web hosting is a service that allows you to publish your website on the internet. A web hosting provider stores your website files on a server, which is connected to the internet 24/7 to ensure your website is accessible to visitors at any time.</p>
+
+        <div class="key-point">
+            <strong>Key Fact:</strong> Your website's performance, reliability, and scalability heavily depend on the type of web hosting you choose. Different hosting types suit different needs and budgets.
+        </div>
+
+        <h2>Types of Web Hosting</h2>
+
+        <h3>1. Shared Hosting</h3>
+        <div class="hosting-type">
+            <p><strong>Overview:</strong> Multiple websites share the same server resources (CPU, RAM, storage).</p>
+            <p><strong>Ideal For:</strong> Beginners, small blogs, small businesses, low-traffic websites</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+                <li>Very affordable (often $5-10/month)</li>
+                <li>Easy to set up and maintain</li>
+                <li>Hosting provider manages the server</li>
+                <li>Good for learning web development</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+                <li>Limited resources shared with other sites</li>
+                <li>Poor performance if other sites get heavy traffic</li>
+                <li>Limited customization options</li>
+                <li>Less security isolation</li>
+            </ul>
+            <p><strong>Popular Providers:</strong> Bluehost, DreamHost, HostGator, GoDaddy</p>
+        </div>
+
+        <h3>2. Virtual Private Server (VPS) Hosting</h3>
+        <div class="hosting-type">
+            <p><strong>Overview:</strong> One physical server is divided into multiple virtual servers, each with dedicated resources.</p>
+            <p><strong>Ideal For:</strong> Growing businesses, medium-traffic websites, developers needing more control</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+                <li>Dedicated resources (guaranteed CPU, RAM, storage)</li>
+                <li>Better performance than shared hosting</li>
+                <li>More control and customization</li>
+                <li>Root access to your server</li>
+                <li>Better isolation from other websites</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+                <li>More expensive ($20-100+/month)</li>
+                <li>Requires more technical knowledge</li>
+                <li>You're responsible for managing the server</li>
+                <li>Still sharing physical hardware with others</li>
+            </ul>
+            <p><strong>Popular Providers:</strong> Linode, DigitalOcean, Vultr, AWS, Azure</p>
+        </div>
+
+        <h3>3. Dedicated Hosting</h3>
+        <div class="hosting-type">
+            <p><strong>Overview:</strong> You get an entire physical server exclusively for your website(s).</p>
+            <p><strong>Ideal For:</strong> Large enterprises, high-traffic websites, resource-intensive applications</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+                <li>Entire server resources for your use</li>
+                <li>Maximum performance and speed</li>
+                <li>Complete control and customization</li>
+                <li>Enhanced security</li>
+                <li>No resource competition</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+                <li>Very expensive ($100-1000+/month)</li>
+                <li>Requires advanced technical expertise</li>
+                <li>You must manage and maintain the server</li>
+                <li>Overkill for small websites</li>
+            </ul>
+            <p><strong>Popular Providers:</strong> Rackspace, DediServers, Liquid Web</p>
+        </div>
+
+        <h3>4. Cloud Hosting</h3>
+        <div class="hosting-type">
+            <p><strong>Overview:</strong> Your website uses resources from a network of connected virtual and physical servers (cloud).</p>
+            <p><strong>Ideal For:</strong> Scalable applications, variable traffic websites, modern web applications</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+                <li>Highly scalable - pay for what you use</li>
+                <li>Excellent uptime and reliability</li>
+                <li>Easy to handle traffic spikes</li>
+                <li>Good performance</li>
+                <li>Distributed across multiple servers</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+                <li>Costs can vary unpredictably</li>
+                <li>Steeper learning curve</li>
+                <li>More complex configuration</li>
+                <li>Requires understanding of cloud concepts</li>
+            </ul>
+            <p><strong>Popular Providers:</strong> AWS (Amazon), Google Cloud, Microsoft Azure, Heroku</p>
+        </div>
+
+        <h3>5. WordPress Hosting</h3>
+        <div class="hosting-type">
+            <p><strong>Overview:</strong> Specialized hosting optimized for WordPress websites with pre-installed WordPress and WordPress-specific features.</p>
+            <p><strong>Ideal For:</strong> WordPress users, content creators, bloggers</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+                <li>WordPress pre-installed and optimized</li>
+                <li>Easy WordPress management tools</li>
+                <li>Automatic WordPress updates</li>
+                <li>WordPress-specific security</li>
+                <li>Great customer support for WordPress</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+                <li>Limited to WordPress (not flexible)</li>
+                <li>More expensive than basic shared hosting</li>
+                <li>May include WordPress-specific limitations</li>
+            </ul>
+            <p><strong>Popular Providers:</strong> Kinsta, WP Engine, SiteGround, Bluehost WordPress Hosting</p>
+        </div>
+
+        <h3>6. Static Site Hosting</h3>
+        <div class="hosting-type">
+            <p><strong>Overview:</strong> Optimized for hosting static HTML/CSS/JavaScript websites without server-side processing.</p>
+            <p><strong>Ideal For:</strong> Portfolios, documentation, blogs, landing pages, JAMstack sites</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+                <li>Very fast performance</li>
+                <li>Very affordable (often free)</li>
+                <li>Minimal configuration needed</li>
+                <li>Great security (no server-side vulnerabilities)</li>
+                <li>Easy deployment</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+                <li>Cannot run server-side code (PHP, Python, etc.)</li>
+                <li>No database support</li>
+                <li>Not suitable for dynamic applications</li>
+            </ul>
+            <p><strong>Popular Providers:</strong> GitHub Pages, Netlify, Vercel, Firebase, AWS S3</p>
+        </div>
+
+        <h2>Hosting Comparison Table</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Hosting Type</th>
+                    <th>Cost</th>
+                    <th>Performance</th>
+                    <th>Scalability</th>
+                    <th>Technical Skill</th>
+                    <th>Best For</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Shared</td>
+                    <td>Very Low ($5-10)</td>
+                    <td>Low</td>
+                    <td>Low</td>
+                    <td>Beginner</td>
+                    <td>Small sites, blogs</td>
+                </tr>
+                <tr>
+                    <td>VPS</td>
+                    <td>Medium ($20-100)</td>
+                    <td>Medium</td>
+                    <td>Medium</td>
+                    <td>Intermediate</td>
+                    <td>Growing businesses</td>
+                </tr>
+                <tr>
+                    <td>Dedicated</td>
+                    <td>High ($100+)</td>
+                    <td>High</td>
+                    <td>High</td>
+                    <td>Advanced</td>
+                    <td>Large enterprises</td>
+                </tr>
+                <tr>
+                    <td>Cloud</td>
+                    <td>Variable</td>
+                    <td>High</td>
+                    <td>Very High</td>
+                    <td>Intermediate</td>
+                    <td>Scalable apps</td>
+                </tr>
+                <tr>
+                    <td>WordPress</td>
+                    <td>Low-Medium ($15-30)</td>
+                    <td>Medium</td>
+                    <td>Low</td>
+                    <td>Beginner</td>
+                    <td>WordPress sites</td>
+                </tr>
+                <tr>
+                    <td>Static</td>
+                    <td>Very Low (Free-$10)</td>
+                    <td>Very High</td>
+                    <td>Very High</td>
+                    <td>Beginner</td>
+                    <td>Static sites</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Key Factors to Consider When Choosing Hosting</h2>
+        <ul>
+            <li><strong>Traffic:</strong> How many visitors do you expect?</li>
+            <li><strong>Scalability:</strong> Will your site grow significantly?</li>
+            <li><strong>Budget:</strong> How much can you spend monthly/yearly?</li>
+            <li><strong>Technical Skills:</strong> What's your comfort level with server management?</li>
+            <li><strong>Features:</strong> Do you need databases, email, SSL certificates?</li>
+            <li><strong>Support:</strong> Do you need 24/7 customer support?</li>
+            <li><strong>Performance:</strong> How important is load speed and uptime?</li>
+            <li><strong>Security:</strong> What security features are required?</li>
+        </ul>
+
+        <h2>How to Get Started</h2>
+        <ol>
+            <li>Assess your website's needs and expected traffic</li>
+            <li>Consider your budget and technical expertise</li>
+            <li>Research and compare hosting providers</li>
+            <li>Read reviews and check uptime guarantees</li>
+            <li>Look for easy setup and good customer support</li>
+            <li>Start with a plan you can upgrade from later</li>
+            <li>Register your domain name</li>
+            <li>Upload your website files and go live</li>
+        </ol>
+
+        <div class="key-point">
+            <strong>Pro Tip:</strong> Most hosting providers offer money-back guarantees (30-60 days). Use this period to test the service before committing long-term.
+        </div>
+
+    </main>
+    <footer>
+        <p>&copy; 2026 Kevin Web Pages | All Rights Reserved</p>
+        <p>Created to showcase essential web development topics and modern best practices</p>
+        <p>Kevin Wachira, BCS-05-0109/2024</p>
+    </footer>
+</body>
+</html>

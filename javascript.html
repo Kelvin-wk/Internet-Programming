@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript - Kevin Web Pages</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #f5af19 0%, #f12711 100%); }
+        header { background: rgba(0,0,0,0.8); color: white; padding: 2rem; text-align: center; position: relative; }
+        main { max-width: 900px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        h1 { color: #f5af19; margin-bottom: 1rem; }
+        h2 { color: #f12711; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #f5af19; padding-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; text-align: justify; }
+        ul { margin-left: 2rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.5rem; }
+        .key-point { background: #fff8e1; padding: 1rem; margin: 1rem 0; border-left: 4px solid #f5af19; border-radius: 4px; }
+        code { background: #f5f5f5; padding: 0.2rem 0.5rem; border-radius: 3px; font-family: 'Courier New', monospace; }
+        .code-block { background: #f5f5f5; padding: 1rem; margin: 1rem 0; border-radius: 4px; overflow-x: auto; border: 1px solid #ddd; }
+        footer { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 2rem; 
+            color: white; 
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .home-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .home-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        a { color: #f12711; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>JavaScript</h1>
+        <p>Adding Interactivity and Functionality to Web Pages</p>
+        <a href="index.html" class="home-btn">🏠 Home</a>
+    </header>
+    <main>
+        <h2>What is JavaScript?</h2>
+        <p>JavaScript is a versatile programming language that adds interactivity and dynamic behavior to web pages. Originally designed to run in browsers, JavaScript now powers both frontend and backend development (Node.js). It's an essential skill for modern web development.</p>
+
+        <div class="key-point">
+            <strong>Key Fact:</strong> JavaScript is the only programming language that runs natively in all web browsers. It's also one of the most popular programming languages globally.
+        </div>
+
+        <h2>History of JavaScript</h2>
+        <ul>
+            <li><strong>1995:</strong> Created by Brendan Eich in just 10 days</li>
+            <li><strong>1997:</strong> Standardized as ECMAScript by ECMA International</li>
+            <li><strong>2009:</strong> Node.js created, enabling server-side JavaScript</li>
+            <li><strong>2015:</strong> ES6 (ECMAScript 2015) major update with modern features</li>
+            <li><strong>Present:</strong> Annual updates with new features</li>
+        </ul>
+
+        <h2>How to Include JavaScript in HTML</h2>
+
+        <p><strong>1. Internal JavaScript (in HTML file)</strong></p>
+        <div class="code-block">
+&lt;script&gt;<br>
+&nbsp;&nbsp;console.log('Hello World');<br>
+&lt;/script&gt;
+        </div>
+
+        <p><strong>2. External JavaScript File (Recommended)</strong></p>
+        <div class="code-block">
+&lt;script src="script.js"&gt;&lt;/script&gt;
+        </div>
+
+        <p><strong>3. Inline JavaScript (Avoid)</strong></p>
+        <div class="code-block">
+&lt;button onclick="alert('Clicked!')"&gt;Click Me&lt;/button&gt;
+        </div>
+
+        <h2>Basic JavaScript Syntax</h2>
+
+        <p><strong>Variables:</strong></p>
+        <div class="code-block">
+const name = 'John'; // String<br>
+let age = 25; // Number<br>
+var isActive = true; // Boolean<br>
+const numbers = [1, 2, 3]; // Array<br>
+const person = { name: 'John', age: 25 }; // Object
+        </div>
+
+        <p><strong>Functions:</strong></p>
+        <div class="code-block">
+// Traditional function<br>
+function greet(name) {<br>
+&nbsp;&nbsp;return 'Hello, ' + name;<br>
+}<br>
+<br>
+// Arrow function (ES6)<br>
+const add = (a, b) => a + b;
+        </div>
+
+        <h2>DOM Manipulation</h2>
+        <p>JavaScript can select and modify HTML elements dynamically:</p>
+
+        <div class="code-block">
+// Select elements<br>
+const element = document.getElementById('myId');<br>
+const elements = document.querySelector('.myClass');<br>
+<br>
+// Modify content<br>
+element.textContent = 'New text';<br>
+element.innerHTML = '&lt;strong&gt;Bold text&lt;/strong&gt;';<br>
+<br>
+// Change styles<br>
+element.style.color = 'red';<br>
+element.classList.add('active');
+        </div>
+
+        <h2>Event Handling</h2>
+        <p>Respond to user interactions:</p>
+
+        <div class="code-block">
+// Click event<br>
+button.addEventListener('click', function() {<br>
+&nbsp;&nbsp;console.log('Button clicked!');<br>
+});<br>
+<br>
+// Submit event<br>
+form.addEventListener('submit', function(event) {<br>
+&nbsp;&nbsp;event.preventDefault();<br>
+&nbsp;&nbsp;// Handle form submission<br>
+});
+        </div>
+
+        <h2>Control Flow</h2>
+
+        <p><strong>If/Else Statements:</strong></p>
+        <div class="code-block">
+if (age >= 18) {<br>
+&nbsp;&nbsp;console.log('Adult');<br>
+} else if (age >= 13) {<br>
+&nbsp;&nbsp;console.log('Teenager');<br>
+} else {<br>
+&nbsp;&nbsp;console.log('Child');<br>
+}
+        </div>
+
+        <p><strong>Loops:</strong></p>
+        <div class="code-block">
+// For loop<br>
+for (let i = 0; i < 5; i++) {<br>
+&nbsp;&nbsp;console.log(i);<br>
+}<br>
+<br>
+// While loop<br>
+while (condition) {<br>
+&nbsp;&nbsp;// code<br>
+}<br>
+<br>
+// Array forEach<br>
+numbers.forEach(num => console.log(num));
+        </div>
+
+        <h2>Array Methods</h2>
+        <ul>
+            <li><code>map()</code> - Transform each element</li>
+            <li><code>filter()</code> - Keep elements matching condition</li>
+            <li><code>reduce()</code> - Combine elements into single value</li>
+            <li><code>find()</code> - Return first matching element</li>
+            <li><code>sort()</code> - Sort array elements</li>
+        </ul>
+
+        <div class="code-block">
+const numbers = [1, 2, 3, 4, 5];<br>
+const doubled = numbers.map(n => n * 2);<br>
+const evens = numbers.filter(n => n % 2 === 0);<br>
+const sum = numbers.reduce((acc, n) => acc + n, 0);
+        </div>
+
+        <h2>Object Methods</h2>
+        <ul>
+            <li><code>Object.keys()</code> - Get object keys</li>
+            <li><code>Object.values()</code> - Get object values</li>
+            <li><code>Object.entries()</code> - Get key-value pairs</li>
+            <li><code>Object.assign()</code> - Copy properties</li>
+        </ul>
+
+        <h2>Async JavaScript</h2>
+
+        <p><strong>Promises:</strong></p>
+        <div class="code-block">
+const promise = new Promise((resolve, reject) => {<br>
+&nbsp;&nbsp;if (success) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;resolve('Success!');<br>
+&nbsp;&nbsp;} else {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;reject('Error!');<br>
+&nbsp;&nbsp;}<br>
+});<br>
+<br>
+promise.then(result => console.log(result))<br>
+&nbsp;&nbsp;.catch(error => console.error(error));
+        </div>
+
+        <p><strong>Async/Await:</strong></p>
+        <div class="code-block">
+async function fetchData() {<br>
+&nbsp;&nbsp;try {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;const response = await fetch('/api/data');<br>
+&nbsp;&nbsp;&nbsp;&nbsp;const data = await response.json();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;return data;<br>
+&nbsp;&nbsp;} catch (error) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;console.error(error);<br>
+&nbsp;&nbsp;}<br>
+}
+        </div>
+
+        <h2>ES6+ Features</h2>
+        <ul>
+            <li><strong>Arrow functions:</strong> <code>=></code> syntax</li>
+            <li><strong>Template literals:</strong> <code>`Hello ${name}`</code></li>
+            <li><strong>Destructuring:</strong> <code>const {name, age} = person;</code></li>
+            <li><strong>Spread operator:</strong> <code>...array</code></li>
+            <li><strong>Classes:</strong> Object-oriented programming</li>
+            <li><strong>Modules:</strong> Import/export</li>
+        </ul>
+
+        <h2>Best Practices</h2>
+        <ul>
+            <li>Keep JavaScript separate from HTML</li>
+            <li>Use meaningful variable and function names</li>
+            <li>Add comments for complex logic</li>
+            <li>Minimize global variables</li>
+            <li>Use const by default, let for variables needing reassignment</li>
+            <li>Avoid callbacks - use promises or async/await</li>
+            <li>Test thoroughly with browser dev tools</li>
+            <li>Use a linter like ESLint</li>
+        </ul>
+
+        <div class="key-point">
+            <strong>Browser Console:</strong> Press F12 to open developer tools and use the console to debug, test code, and understand how your JavaScript is executing.
+        </div>
+
+        <h2>Learning JavaScript Next Steps</h2>
+        <ul>
+            <li>Practice DOM manipulation and events</li>
+            <li>Learn async programming (Promises, async/await)</li>
+            <li>Study API requests (fetch, axios)</li>
+            <li>Learn frameworks (React, Vue, Angular)</li>
+            <li>Explore Node.js for backend development</li>
+        </ul>
+    </main>
+    <footer>
+        <p>&copy; 2026 Kevin Web Pages | <a href="index.html">Back to Home</a></p>
+        <p>Kevin Wachira, BCS-05-0109/2024</p>
+    </footer>
+</body>
+</html>

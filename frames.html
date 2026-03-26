@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Frames - Kevin Web Pages</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        header { background: rgba(0,0,0,0.8); color: white; padding: 2rem; text-align: center; position: relative; }
+        main { max-width: 900px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        h1 { color: #667eea; margin-bottom: 1rem; }
+        h2 { color: #764ba2; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #667eea; padding-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; text-align: justify; }
+        ul { margin-left: 2rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.5rem; }
+        .key-point { background: #f0f4ff; padding: 1rem; margin: 1rem 0; border-left: 4px solid #667eea; border-radius: 4px; }
+        .warning { background: #fff3cd; padding: 1rem; margin: 1rem 0; border-left: 4px solid #ff9800; border-radius: 4px; }
+        code { background: #f5f5f5; padding: 0.2rem 0.5rem; border-radius: 3px; font-family: 'Courier New', monospace; }
+        .code-block { background: #f5f5f5; padding: 1rem; margin: 1rem 0; border-radius: 4px; overflow-x: auto; border: 1px solid #ddd; }
+        footer { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 2rem; 
+            color: white; 
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .home-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .home-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        a { color: #667eea; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HTML Frames</h1>
+        <p>Dividing Web Pages into Multiple Sections</p>
+        <a href="index.html" class="home-btn">🏠 Home</a>
+    </header>
+    <main>
+        <h2>What are HTML Frames?</h2>
+        <p>HTML frames were used to divide a browser window into multiple sections, each displaying a different HTML document. A frameset allowed developers to split the screen horizontally and/or vertically, enabling independent scrolling and content in each frame.</p>
+
+        <div class="warning">
+            <strong>⚠️ Deprecated Technology:</strong> The <code>&lt;frameset&gt;</code>, <code>&lt;frame&gt;</code>, and <code>&lt;noframes&gt;</code> tags are deprecated in HTML5 and should not be used in new projects. They are mentioned here for historical understanding.
+        </div>
+
+        <h2>History of Frames</h2>
+        <ul>
+            <li><strong>1990s:</strong> Frames were popular for website layouts</li>
+            <li><strong>Early 2000s:</strong> CSS and floats became preferred layout methods</li>
+            <li><strong>2000s-2010s:</strong> Frames phased out due to usability issues</li>
+            <li><strong>HTML5:</strong> Frames officially deprecated</li>
+            <li><strong>Present:</strong> CSS Flexbox and Grid are modern alternatives</li>
+        </ul>
+
+        <h2>The Frameset Element (Deprecated)</h2>
+        <p>The <code>&lt;frameset&gt;</code> element replaced the <code>&lt;body&gt;</code> element:</p>
+
+        <div class="code-block">
+&lt;!DOCTYPE html&gt;<br>
+&lt;html&gt;<br>
+&lt;head&gt;&lt;title&gt;Frameset Example&lt;/title&gt;&lt;/head&gt;<br>
+&lt;frameset cols="25%, 75%"&gt;<br>
+&nbsp;&nbsp;&lt;frame src="menu.html" name="menu"&gt;<br>
+&nbsp;&nbsp;&lt;frame src="content.html" name="content"&gt;<br>
+&lt;/frameset&gt;<br>
+&lt;/html&gt;
+        </div>
+
+        <h2>Frame Attributes (Historical Reference)</h2>
+        <ul>
+            <li><code>rows</code> - Divides frameset horizontally (vertical split)</li>
+            <li><code>cols</code> - Divides frameset vertically (horizontal split)</li>
+            <li><code>src</code> - URL of the HTML document to load in frame</li>
+            <li><code>name</code> - Name of the frame for targeting links</li>
+            <li><code>noresize</code> - Prevents resizing the frame border</li>
+            <li><code>scrolling</code> - Controls scrollbars (yes, no, auto)</li>
+            <li><code>frameborder</code> - Shows or hides frame borders</li>
+        </ul>
+
+        <h2>Why Frames Were Problematic</h2>
+        <ul>
+            <li><strong>Usability Issues:</strong> Disorienting navigation and scrolling</li>
+            <li><strong>Accessibility:</strong> Screen readers struggled with frames</li>
+            <li><strong>Bookmarking:</strong> Difficult to bookmark specific content</li>
+            <li><strong>Printing:</strong> Frames didn't print well</li>
+            <li><strong>Search Engines:</strong> SEO problems with frame-based pages</li>
+            <li><strong>Mobile:</strong> Frames don't work well on small screens</li>
+            <li><strong>Responsive Design:</strong> Frames are inherently inflexible</li>
+            <li><strong>Browser Back Button:</strong> Confusing navigation behavior</li>
+        </ul>
+
+        <div class="key-point">
+            <strong>Understanding History:</strong> Learning about frames helps understand why modern web technologies like CSS and JavaScript exist. It shows the evolution of web development practices.
+        </div>
+
+        <h2>Modern Alternatives to Frames</h2>
+
+        <p><strong>1. CSS Flexbox Layout</strong></p>
+        <div class="code-block">
+&lt;div style="display: flex; height: 100vh;"&gt;<br>
+&nbsp;&nbsp;&lt;div style="width: 25%; overflow-y: auto;"&gt;Menu&lt;/div&gt;<br>
+&nbsp;&nbsp;&lt;div style="flex: 1; overflow-y: auto;"&gt;Content&lt;/div&gt;<br>
+&lt;/div&gt;
+        </div>
+
+        <p><strong>2. CSS Grid Layout</strong></p>
+        <div class="code-block">
+&lt;div style="display: grid; grid-template-columns: 25% 1fr; height: 100vh;"&gt;<br>
+&nbsp;&nbsp;&lt;div style="overflow-y: auto;"&gt;Menu&lt;/div&gt;<br>
+&nbsp;&nbsp;&lt;div style="overflow-y: auto;"&gt;Content&lt;/div&gt;<br>
+&lt;/div&gt;
+        </div>
+
+        <p><strong>3. The Iframe Element (Still Valid)</strong></p>
+        <p>The <code>&lt;iframe&gt;</code> is still used for embedding external content:</p>
+        <div class="code-block">
+&lt;iframe src="https://www.example.com" width="400" height="300"&gt;&lt;/iframe&gt;<br>
+&lt;iframe src="video.html" style="width: 100%; height: 600px;"&gt;&lt;/iframe&gt;
+        </div>
+
+        <h2>Iframe vs Frameset</h2>
+        <ul>
+            <li><strong>Iframe:</strong> Still valid, embedded element within a page</li>
+            <li><strong>Frameset:</strong> Deprecated, used to split entire page</li>
+            <li><strong>Iframe use cases:</strong> Embedding external content, YouTube videos, ads, etc.</li>
+            <li><strong>Frameset use cases:</strong> None in modern web development</li>
+        </ul>
+
+        <h2>Iframe Best Practices</h2>
+        <ul>
+            <li>Always include a <code>title</code> attribute for accessibility</li>
+            <li>Set appropriate width and height</li>
+            <li>Use <code>allow</code> attribute to control iframe permissions</li>
+            <li>Include fallback content for unsupported browsers</li>
+            <li>Use <code>sandbox</code> attribute for security</li>
+        </ul>
+
+        <div class="code-block">
+&lt;iframe<br>
+&nbsp;&nbsp;src="content.html"<br>
+&nbsp;&nbsp;title="Embedded Content"<br>
+&nbsp;&nbsp;width="100%"<br>
+&nbsp;&nbsp;height="600"<br>
+&nbsp;&nbsp;sandbox="allow-scripts allow-same-origin"&gt;<br>
+&lt;/iframe&gt;
+        </div>
+
+        <h2>Key Takeaway</h2>
+        <p>While frames are deprecated, understanding their history and limitations provides valuable insight into why modern web technologies were developed. HTML5 with CSS Flexbox, Grid, and semantic elements provides much better solutions for page layout and structure. For embedding external content, the iframe element remains the appropriate choice.</p>
+    </main>
+    <footer>
+        <p>&copy; 2026 Kevin Web Pages | <a href="index.html">Back to Home</a></p>
+        <p>Kevin Wachira, BCS-05-0109/2024</p>
+    </footer>
+</body>
+</html>

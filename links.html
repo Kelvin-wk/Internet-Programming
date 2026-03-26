@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Links - Kevin Web Pages</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: linear-gradient(135deg, #00c9ff 0%, #92fe9d 100%); }
+        header { background: rgba(0,0,0,0.8); color: white; padding: 2rem; text-align: center; position: relative; }
+        main { max-width: 900px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        h1 { color: #00c9ff; margin-bottom: 1rem; }
+        h2 { color: #92fe9d; margin-top: 2rem; margin-bottom: 1rem; border-bottom: 2px solid #00c9ff; padding-bottom: 0.5rem; }
+        p { margin-bottom: 1rem; text-align: justify; }
+        ul { margin-left: 2rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.5rem; }
+        .key-point { background: #e0ffff; padding: 1rem; margin: 1rem 0; border-left: 4px solid #00c9ff; border-radius: 4px; }
+        code { background: #f5f5f5; padding: 0.2rem 0.5rem; border-radius: 3px; font-family: 'Courier New', monospace; }
+        .code-block { background: #f5f5f5; padding: 1rem; margin: 1rem 0; border-radius: 4px; overflow-x: auto; border: 1px solid #ddd; }
+        .link-example { padding: 1rem; margin: 1rem 0; background: #f9f9f9; border-radius: 4px; border-left: 4px solid #00c9ff; }
+        footer { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 2rem; 
+            color: white; 
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .home-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .home-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        a { color: #00c9ff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        nav { margin-bottom: 2rem; }
+        .back-btn { display: inline-block; padding: 0.7rem 1.5rem; background: #00c9ff; color: white; border-radius: 4px; text-decoration: none; margin-bottom: 1rem; }
+        .back-btn:hover { background: #92fe9d; color: #333; }
+        .author { font-size: 1.2em; color: #00c9ff; margin-bottom: 1rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="author">Kevin Wachira</div>
+        <h1>HTML Links</h1>
+        <p>Creating Connections Between Web Pages and Resources</p>
+        <a href="index.html" class="home-btn">🏠 Home</a>
+    </header>
+    <nav style="text-align: center;">
+        <a href="index.html" class="back-btn">Back to Home</a>
+    </nav>
+    <main>
+        <h2>What are HTML Links?</h2>
+        <p>Links (hyperlinks) are fundamental to the World Wide Web. They connect web pages, documents, images, and other resources together. The <code>&lt;a&gt;</code> tag is used to create links, making the web interconnected and navigable.</p>
+
+        <div class="key-point">
+            <strong>Key Fact:</strong> Links are what make the web "world wide." Without links, the internet would just be isolated documents. Links create the interconnected structure that defines HTML.
+        </div>
+
+        <h2>The Anchor Tag (&lt;a&gt;)</h2>
+        <p>The <code>&lt;a&gt;</code> element creates a hyperlink. The most important attribute is <code>href</code>, which specifies the destination:</p>
+
+        <div class="code-block">
+&lt;a href="https://www.example.com"&gt;Click here&lt;/a&gt;
+        </div>
+
+        <h2>Types of Links</h2>
+
+        <h3>1. Absolute Links</h3>
+        <p>Complete URLs including protocol and domain. Click example below:</p>
+        <div class="link-example">
+            <code>&lt;a href="https://www.google.com"&gt;Google&lt;/a&gt;</code><br>
+            Points to an external website<br><br>
+            <strong>Examples:</strong><br>
+            <a href="https://www.google.com" target="_blank" rel="noopener noreferrer">Visit Google</a> | 
+            <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer">Visit Wikipedia</a> | 
+            <a href="https://www.github.com" target="_blank" rel="noopener noreferrer">Visit GitHub</a>
+        </div>
+
+        <h3>2. Relative Links</h3>
+        <p>Links relative to current page location. Example links to other pages:</p>
+        <div class="code-block">
+&lt;!-- Same directory --&gt;<br>
+&lt;a href="about.html"&gt;About&lt;/a&gt;<br>
+<br>
+&lt;!-- Subdirectory --&gt;<br>
+&lt;a href="pages/contact.html"&gt;Contact&lt;/a&gt;<br>
+<br>
+&lt;!-- Parent directory --&gt;<br>
+&lt;a href="../index.html"&gt;Home&lt;/a&gt;
+        </div>
+        <p><strong>Other pages in this site:</strong><br>
+        <a href="html-basics.html">HTML Basics</a> | 
+        <a href="css.html">CSS Styling</a> | 
+        <a href="javascript.html">JavaScript</a> | 
+        <a href="forms.html">Forms</a> | 
+        <a href="web-hosting.html">Web Hosting</a> | 
+        <a href="emerging-trends.html">Emerging Trends</a>
+        </p>
+
+        <h3>3. Internal Links (Anchors)</h3>
+        <p>Links to specific sections within a page:</p>
+        <div class="code-block">
+&lt;!-- Define anchor --&gt;<br>
+&lt;h2 id="section1"&gt;Section 1&lt;/h2&gt;<br>
+<br>
+&lt;!-- Link to anchor --&gt;<br>
+&lt;a href="#section1"&gt;Go to Section 1&lt;/a&gt;<br>
+<br>
+&lt;!-- Link to anchor on another page --&gt;<br>
+&lt;a href="page.html#section2"&gt;Go to Section 2&lt;/a&gt;
+        </div>
+
+        <h3>4. Email Links</h3>
+        <p>Create a link that opens the user's email client:</p>
+        <div class="code-block">
+&lt;a href="mailto:email@example.com"&gt;Contact us&lt;/a&gt;<br>
+<br>
+&lt;!-- With subject and body --&gt;<br>
+&lt;a href="mailto:info@example.com?subject=Hello&body=Message%20here"&gt;Send Email&lt;/a&gt;
+        </div>
+        <p><strong>Working example:</strong><br>
+        <a href="mailto:info@example.com?subject=Web Development Question">Send us an Email</a>
+        </p>
+
+        <h3>5. Telephone Links</h3>
+        <p>Create a link for phone numbers (works on mobile):</p>
+        <div class="code-block">
+&lt;a href="tel:+1-555-123-4567"&gt;Call us&lt;/a&gt;
+        </div>
+        <p><strong>Working example:</strong><br>
+        <a href="tel:+1-555-0123">Call Support: +1-555-0123</a>
+        </p>
+
+        <h3>6. Download Links</h3>
+        <p>Link to downloadable files:</p>
+        <div class="code-block">
+&lt;a href="/files/document.pdf" download&gt;Download PDF&lt;/a&gt;<br>
+&lt;a href="/files/image.zip" download="my-image"&gt;Download Image&lt;/a&gt;
+        </div>
+
+        <h2>Link Attributes</h2>
+        <ul>
+            <li><code>href</code> - URL destination (required)</li>
+            <li><code>target</code> - Where to open link (_blank, _self, _parent, _top)</li>
+            <li><code>title</code> - Tooltip text on hover</li>
+            <li><code>rel</code> - Relationship with linked document (nofollow, external, etc.)</li>
+            <li><code>download</code> - Downloads file instead of navigating</li>
+            <li><code>type</code> - MIME type of linked resource</li>
+            <li><code>hreflang</code> - Language of linked document</li>
+        </ul>
+
+        <h2>Link Examples</h2>
+
+        <p><strong>Open in new tab/window:</strong></p>
+        <div class="code-block">
+&lt;a href="https://example.com" target="_blank"&gt;Open in new tab&lt;/a&gt;
+        </div>
+
+        <p><strong>With tooltip:</strong></p>
+        <div class="code-block">
+&lt;a href="https://example.com" title="Click to visit Example"&gt;Example&lt;/a&gt;
+        </div>
+
+        <p><strong>Tell search engines to ignore link (SEO):</strong></p>
+        <div class="code-block">
+&lt;a href="https://example.com" rel="nofollow"&gt;Example&lt;/a&gt;
+        </div>
+
+        <p><strong>Multiple rel values:</strong></p>
+        <div class="code-block">
+&lt;a href="https://external.com" rel="nofollow external"&gt;External Link&lt;/a&gt;
+        </div>
+
+        <h2>Link Styling with CSS</h2>
+        <div class="code-block">
+/* Default link */<br>
+a {<br>
+&nbsp;&nbsp;color: #0066cc;<br>
+&nbsp;&nbsp;text-decoration: none;<br>
+&nbsp;&nbsp;transition: color 0.3s;<br>
+}<br>
+<br>
+/* Visited link */<br>
+a:visited {<br>
+&nbsp;&nbsp;color: #9933cc;<br>
+}<br>
+<br>
+/* Hover state */<br>
+a:hover {<br>
+&nbsp;&nbsp;color: #0099ff;<br>
+&nbsp;&nbsp;text-decoration: underline;<br>
+}<br>
+<br>
+/* Active state */<br>
+a:active {<br>
+&nbsp;&nbsp;color: #ff0000;<br>
+}
+        </div>
+
+        <h2>Accessibility Best Practices</h2>
+        <ul>
+            <li><strong>Descriptive text:</strong> Use meaningful link text, not "click here"</li>
+            <li><strong>Skip links:</strong> Add skip-to-content links for keyboard users</li>
+            <li><strong>Distinguish links:</strong> Make links visually distinct from regular text</li>
+            <li><strong>Title attribute:</strong> Provide additional context when helpful</li>
+            <li><strong>Keyboard navigation:</strong> Links must be keyboard accessible</li>
+            <li><strong>Color alone:</strong> Don't rely only on color to distinguish links</li>
+        </ul>
+
+        <div class="key-point">
+            <strong>Poor Link Text:</strong> ❌ "Click here" | ✓ "Learn more about responsive design"
+        </div>
+
+        <h2>Breadcrumb Navigation</h2>
+        <p>Help users understand page hierarchy:</p>
+        <div class="code-block">
+&lt;nav aria-label="breadcrumb"&gt;<br>
+&nbsp;&nbsp;&lt;ul&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;&lt;a href="/products"&gt;Products&lt;/a&gt;&lt;/li&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;&lt;a href="/products/electronics"&gt;Electronics&lt;/a&gt;&lt;/li&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;li aria-current="page"&gt;Laptop&lt;/li&gt;<br>
+&nbsp;&nbsp;&lt;/ul&gt;<br>
+&lt;/nav&gt;
+        </div>
+
+        <h2>Navigation Menu Example</h2>
+        <div class="code-block">
+&lt;nav&gt;<br>
+&nbsp;&nbsp;&lt;ul&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;&lt;a href="/about"&gt;About&lt;/a&gt;&lt;/li&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;&lt;a href="/services"&gt;Services&lt;/a&gt;&lt;/li&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;li&gt;&lt;a href="/contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;<br>
+&nbsp;&nbsp;&lt;/ul&gt;<br>
+&lt;/nav&gt;
+        </div>
+
+        <h2>Link Security Considerations</h2>
+        <ul>
+            <li><code>rel="noopener noreferrer"</code> when using target="_blank" to prevent security issues</li>
+            <li>Always use HTTPS for external links</li>
+            <li>Validate and sanitize URLs in user-generated content</li>
+            <li>Use <code>rel="nofollow"</code> for unvetted external links</li>
+        </ul>
+
+        <div class="code-block">
+&lt;a href="https://external.com" target="_blank" rel="noopener noreferrer"&gt;<br>
+&nbsp;&nbsp;External Link<br>
+&lt;/a&gt;
+        </div>
+
+        <h2>Common Link Patterns</h2>
+        <ul>
+            <li><strong>Button Links:</strong> Style links as buttons with CSS</li>
+            <li><strong>Logo Link:</strong> Logo usually links to homepage</li>
+            <li><strong>Call-to-Action:</strong> Prominent links for key actions</li>
+            <li><strong>Social Links:</strong> Links to social media profiles</li>
+            <li><strong>Back Link:</strong> Link to return to previous page</li>
+        </ul>
+
+        <h2>SEO Considerations</h2>
+        <ul>
+            <li>Use descriptive anchor text (improves SEO)</li>
+            <li>Internal links help with site structure and rankings</li>
+            <li>Use <code>rel="nofollow"</code> for paid links</li>
+            <li>Avoid excessive links on a single page</li>
+            <li>Ensure links are to relevant, quality content</li>
+        </ul>
+    </main>
+    <footer>
+        <p>&copy; 2026 Kevin Web Pages | All Rights Reserved</p>
+        <p>Created to showcase essential web development topics and modern best practices</p>
+        <p>Kevin Wachira, BCS-05-0109/2024</p>
+    </footer>
+</body>
+</html>

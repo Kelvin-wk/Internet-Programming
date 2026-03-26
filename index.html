@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zetech University - Internet Programming Course</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            position: relative;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        }
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            padding: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        .logo img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .university-name {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #ffffff;
+        }
+        .course-title {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+        .header-text h1 {
+            font-size: 2.5em;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header-text p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 0.5rem;
+        }
+        .course-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .home-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        .home-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        nav { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 2rem;
+        }
+        .topics-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .topic-card { 
+            background: white; 
+            border-radius: 12px; 
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            animation: fadeInUp 0.8s ease-out both;
+            animation-delay: calc(var(--card-index, 0) * 0.1s);
+        }
+        .topic-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .card-header { 
+            padding: 2rem; 
+            text-align: center; 
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        .card-body { 
+            padding: 1.5rem; 
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-body p { margin-bottom: 1rem; font-size: 0.95em; }
+        .card-footer {
+            padding: 1rem 1.5rem;
+            background: #f5f5f5;
+            text-align: center;
+        }
+        .card-footer a {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #667eea;
+            color: white;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        .card-footer a:hover {
+            background: #764ba2;
+        }
+        
+        /* Individual card colors */
+        .responsive { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .security { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .performance { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .frameworks { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .apis { background: linear-gradient(135deg, #30b3a8 0%, #0bb0d8 100%); }
+
+        footer {
+            background: rgba(0,0,0,0.9);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .intro-section {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .intro-section h2 {
+            color: #2a5298;
+            margin-bottom: 1rem;
+            font-size: 1.8em;
+        }
+
+        .course-header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        .course-header h3 {
+            font-size: 1.5em;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .course-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid #2a5298;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .info-box strong {
+            color: #2a5298;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .info-box span {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .intro-section p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .course-modules {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 3px solid #2a5298;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .course-modules h3 {
+            color: #2a5298;
+            margin-bottom: 1rem;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .course-modules ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .course-modules li {
+            margin-bottom: 0.8rem;
+            padding: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+            transition: background 0.3s ease;
+        }
+
+        .course-modules li:hover {
+            background: #e8f5e8;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .logo-section {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+            .university-name {
+                font-size: 1.2em;
+            }
+            .course-title {
+                font-size: 1em;
+            }
+            .header-text h1 {
+                font-size: 2em;
+            }
+            .home-btn {
+                position: static;
+                margin-top: 1rem;
+                align-self: center;
+            }
+            .topics-grid {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            .intro-section {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            .course-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1rq4ptubo_ERY-kRUGYU6RRKgNBOgr26CAw&s" alt="Zetech University Logo">
+                </div>
+                <div class="logo-text">
+                    <div class="university-name">Zetech University</div>
+                    <div class="course-title">Internet Programming Course</div>
+                </div>
+            </div>
+            <div class="header-text">
+                <h1>Master Web Development</h1>
+                <p>Comprehensive Learning Path</p>
+                <span class="course-badge">Beginner to Advanced</span>
+            </div>
+        </div>
+        <a href="index.html" class="home-btn">🏠 Home</a>
+    </header>
+
+    <section class="intro-section">
+        <div class="course-header">
+            <h3>Learning Path: Comprehensive Internet Programming Guide</h3>
+            <p>A complete course covering HTML fundamentals to emerging web technologies</p>
+        </div>
+
+        <div class="course-info">
+            <div class="info-box">
+                <strong>13 Modules</strong>
+                <span>Complete Learning Path</span>
+            </div>
+            <div class="info-box">
+                <strong>Beginner Friendly</strong>
+                <span>Start from Basics</span>
+            </div>
+            <div class="info-box">
+                <strong>Expert Level</strong>
+                <span>Advanced Topics</span>
+            </div>
+        </div>
+
+        <h2>Welcome to the Internet Programming Course</h2>
+        <p>
+            This comprehensive online course is designed to equip you with the essential knowledge and practical skills needed to master internet programming and web development. Whether you're starting your journey into web development or looking to enhance your existing skills, this course covers everything from fundamental HTML concepts to cutting-edge emerging technologies shaping the future of the web.
+        </p>
+        <p>
+            Our curriculum is structured to provide a clear learning progression: beginning with HTML fundamentals, advancing through CSS styling and JavaScript interactivity, exploring practical applications like forms and media, and concluding with advanced topics including web hosting and emerging industry trends. Each module is designed to be self-contained yet part of a cohesive learning journey.
+        </p>
+        
+        <div class="course-modules">
+            <h3>What You'll Learn</h3>
+            <ul style="margin-left: 2rem; margin-bottom: 1rem; line-height: 1.8;">
+                <li>HTML fundamentals and semantic markup</li>
+                <li>CSS styling and responsive design</li>
+                <li>JavaScript programming and DOM manipulation</li>
+                <li>Building interactive forms with validation</li>
+                <li>Working with HTML tables, lists, and links</li>
+                <li>Media embedding and static content</li>
+                <li>Web hosting options and deployment strategies</li>
+                <li>Emerging trends and future technologies in web development</li>
+                <li>Best practices for performance, security, and accessibility</li>
+                <li>Industry standards and professional development techniques</li>
+            </ul>
+        </div>
+    </section>
+
+    <section style="max-width: 1200px; margin: 0 auto; padding: 2rem; text-align: center;">
+        <h2 style="color: white; font-size: 2em; margin-bottom: 1rem;">Course Modules</h2>
+        <p style="color: rgba(255,255,255,0.9); font-size: 1.1em; margin-bottom: 2rem;">Click on each module below to learn its contents</p>
+    </section>
+
+    <section class="topics-grid">
+        <div class="topic-card responsive" style="--card-index: 1;">
+            <div class="card-header">Introduction to HTML</div>
+            <div class="card-body">
+                <p>Start your web development journey with the fundamentals. Learn what HTML is, its basic structure, and how to write semantic markup.</p>
+                <p><strong>Topics covered:</strong> HTML basics, document structure, semantic elements, and best practices.</p>
+            </div>
+            <div class="card-footer">
+                <a href="html-basics.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="topic-card security" style="--card-index: 2;">
+            <div class="card-header">HTML & CSS</div>
+            <div class="card-body">
+                <p>Discover how to combine HTML structure with CSS styling to create beautiful and well-designed web pages.</p>
+                <p><strong>Topics covered:</strong> CSS selectors, box model, layout methods (Flexbox, Grid), and responsive design.</p>
+            </div>
+            <div class="card-footer">
+                <a href="css.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="topic-card performance" style="--card-index: 3;">
+            <div class="card-header">HTML Frames</div>
+            <div class="card-body">
+                <p>Understand the historical role of HTML frames and learn why modern alternatives like CSS Flexbox are preferred.</p>
+                <p><strong>Topics covered:</strong> Deprecated frames, why they were problematic, and modern layout alternatives.</p>
+            </div>
+            <div class="card-footer">
+                <a href="frames.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="topic-card frameworks" style="--card-index: 4;">
+            <div class="card-header">HTML Tables</div>
+            <div class="card-body">
+                <p>Learn how to organize and display tabular data effectively using HTML tables with proper structure and styling.</p>
+                <p><strong>Topics covered:</strong> Table structure, colspan/rowspan, styling with CSS, and accessibility.</p>
+            </div>
+            <div class="card-footer">
+                <a href="tables.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="topic-card apis" style="--card-index: 5;">
+            <div class="card-header">HTML Lists</div>
+            <div class="card-body">
+                <p>Master the three types of lists in HTML and learn how to organize content hierarchically and semantically.</p>
+                <p><strong>Topics covered:</strong> Ordered, unordered, and description lists, nesting, styling, and navigation.</p>
+            </div>
+            <div class="card-footer">
+                <a href="lists.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="topic-card responsive" style="--card-index: 6;">
+            <div class="card-header">HTML Tags</div>
+            <div class="card-body">
+                <p>Get comprehensive reference and practical guide to HTML5 tags, their attributes, and proper usage patterns.</p>
+                <p><strong>Topics covered:</strong> Text formatting, semantic elements, media, forms, tables, and HTML5 features.</p>
+            </div>
+            <div class="card-footer">
+                <a href="tags.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="topic-card security" style="--card-index: 7;">
+            <div class="card-header">JavaScript</div>
+            <div class="card-body">
+                <p>Learn to add interactivity and dynamic behavior to web pages with JavaScript programming language basics.</p>
+                <p><strong>Topics covered:</strong> Variables, functions, DOM manipulation, events, async programming, and ES6+ features.</p>
+            </div>
+            <div class="card-footer">
+                <a href="javascript.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="topic-card performance" style="--card-index: 8;">
+            <div class="card-header">Forms and Validation</div>
+            <div class="card-body">
+                <p>Discover how to create user-friendly forms and implement both HTML5 and JavaScript validation techniques.</p>
+                <p><strong>Topics covered:</strong> Form elements, input types, HTML5 validation, JavaScript validation, and best practices.</p>
+            </div>
+            <div class="card-footer">
+                <a href="forms.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="topic-card frameworks" style="--card-index: 9;">
+            <div class="card-header">HTML Links</div>
+            <div class="card-body">
+                <p>Understand hyperlinks, navigation, and how to connect web pages together effectively and accessibly.</p>
+                <p><strong>Topics covered:</strong> Link types, attributes, styling, accessibility, SEO, and security considerations.</p>
+            </div>
+            <div class="card-footer">
+                <a href="links.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="topic-card apis" style="--card-index: 10;">
+            <div class="card-header">Media</div>
+            <div class="card-body">
+                <p>Learn how to embed images, audio, and video content on web pages with HTML5 media elements.</p>
+                <p><strong>Topics covered:</strong> Images, responsive media, audio, video, formats, captions, and accessibility.</p>
+            </div>
+            <div class="card-footer">
+                <a href="media.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="topic-card frameworks" style="--card-index: 11;">
+            <div class="card-header">Web Hosting</div>
+            <div class="card-body">
+                <p>Explore different types of web hosting services and choose the right hosting solution for your website needs.</p>
+                <p><strong>Topics covered:</strong> Shared hosting, VPS, dedicated hosting, cloud hosting, WordPress hosting, and static site hosting.</p>
+            </div>
+            <div class="card-footer">
+                <a href="web-hosting.html">Learn More</a>
+            </div>
+        </div>
+
+        <div class="topic-card performance" style="--card-index: 12;">
+            <div class="card-header">Emerging Trends</div>
+            <div class="card-body">
+                <p>Stay updated with the latest and most important trends shaping the future of web development and internet programming.</p>
+                <p><strong>Topics covered:</strong> AI/ML, Web3, edge computing, PWAs, TypeScript, performance optimization, and more.</p>
+            </div>
+            <div class="card-footer">
+                <a href="emerging-trends.html">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.2);">
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.2em;">Internet Programming Course</h3>
+                <p style="opacity: 0.9; margin-bottom: 0.5rem;">A comprehensive learning path for aspiring web developers</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                <div>
+                    <h4 style="margin-bottom: 0.5rem;">Instructor</h4>
+                    <p style="opacity: 0.9;">Kevin Wachira</p>
+                    <p style="opacity: 0.8; font-size: 0.9em;">Student ID: BCS-05-0109/2024</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 0.5rem;">Course Structure</h4>
+                    <p style="opacity: 0.9;">13 modules covering HTML, CSS, JavaScript, and emerging technologies</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 0.5rem;">Course Level</h4>
+                    <p style="opacity: 0.9;">Beginner to Advanced</p>
+                    <p style="opacity: 0.8; font-size: 0.9em;">Est. Duration: Self-paced</p>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.2); opacity: 0.8;">
+                <p>&copy; 2026 Internet Programming Course | All Rights Reserved</p>
+                <p style="font-size: 0.9em; margin-top: 0.5rem;">Created to showcase essential web development topics and modern best practices</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
